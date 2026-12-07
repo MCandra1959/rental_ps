@@ -10,7 +10,15 @@
 
     <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+    <script>
+    function confirmLogout(event){
+        if(!confirm("Apakah Anda yakin ingin logout?")){
+            event.preventDefault();
+            return false;
+        }
+        return true;
+    }
+    </script>
     <style>
 
 /* Background */
@@ -612,6 +620,95 @@ background:#f97316;
     background:#ef4444;
     color:white !important;
 }
+/* ==============================
+   PREMIUM LOGOUT MODAL
+==============================*/
+
+.logout-modal{
+    background:rgba(15,23,42,.97);
+    border:1px solid rgba(56,189,248,.15);
+    border-radius:24px;
+    backdrop-filter:blur(18px);
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.45),
+        0 0 30px rgba(56,189,248,.15);
+    overflow:hidden;
+}
+
+.logout-modal::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at top,#38bdf822,transparent 60%);
+    pointer-events:none;
+}
+
+.logout-icon{
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:38px;
+    color:#ef4444;
+    background:rgba(239,68,68,.12);
+    border:2px solid rgba(239,68,68,.25);
+    box-shadow:0 0 25px rgba(239,68,68,.25);
+}
+
+.logout-modal h3{
+    color:#fff;
+}
+
+.logout-modal p{
+    color:#94a3b8 !important;
+    font-size:15px;
+    line-height:1.7;
+}
+
+.btn-cancel{
+    border-radius:14px;
+    background:#1e293b;
+    color:#cbd5e1;
+    border:1px solid rgba(255,255,255,.08);
+    transition:.3s;
+}
+
+.btn-cancel:hover{
+    background:#334155;
+    color:white;
+    transform:translateY(-2px);
+}
+
+.btn-logout{
+    border-radius:14px;
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+    color:white;
+    border:none;
+    transition:.3s;
+    box-shadow:0 10px 25px rgba(239,68,68,.35);
+}
+
+.btn-logout:hover{
+    transform:translateY(-2px) scale(1.03);
+    box-shadow:0 15px 35px rgba(239,68,68,.45);
+    color:white;
+}
+
+.modal.fade .modal-dialog{
+    transition:transform .3s ease-out;
+}
+
+.modal.fade .modal-dialog{
+    transform:scale(.9);
+}
+
+.modal.show .modal-dialog{
+    transform:scale(1);
+}
     </style>
 
 </head>
@@ -674,8 +771,11 @@ background:#f97316;
                 </a>
                 </li>
                 
-            <li class="nav-item ms-3">
-                <a class="nav-link logout-btn" href="/logout">
+           <li class="nav-item ms-3">
+                <a href="#"
+                class="nav-link logout-btn"
+                data-bs-toggle="modal"
+                data-bs-target="#logoutModal">
                     <i class="fa-solid fa-right-from-bracket"></i>
                     Logout
                 </a>
@@ -713,6 +813,46 @@ background:#f97316;
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content logout-modal">
 
+            <div class="modal-body text-center p-5">
+
+                <div class="logout-icon">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </div>
+
+                <h3 class="mt-4 mb-2 fw-bold">
+                    Keluar dari Sistem?
+                </h3>
+
+                <p class="text-secondary mb-4">
+                    Anda akan mengakhiri sesi saat ini dan harus login kembali
+                    untuk mengakses dashboard.
+                </p>
+
+                <div class="d-flex justify-content-center gap-3">
+
+                    <button
+                        class="btn btn-cancel px-4"
+                        data-bs-dismiss="modal">
+                        <i class="fa-solid fa-xmark"></i>
+                        Batal
+                    </button>
+
+                    <a href="/logout"
+                       class="btn btn-logout px-4">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Ya, Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
 </body>
 </html>

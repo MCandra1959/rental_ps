@@ -9,18 +9,17 @@ class Playstation extends Model
     protected $table = 'playstations';
 
     protected $fillable = [
-        'monitor',
-        'tipe_ps',
-        'harga_per_jam',
-        'status'
-    ];
+    'nama',
+    'monitor',
+    'tipe',
+    'tipe_ps',
+    'harga_per_jam',
+    'status'
+];
 
     public function detailRental()
-    {
-        return $this->hasMany(
-            DetailRental::class,
-            'playstation_id'
-        );
-    }
+{
+    return $this->hasMany(DetailRental::class, 'playstation_id');
+}
 }
 

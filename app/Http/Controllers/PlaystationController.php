@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Playstation;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\DB;
 class PlaystationController extends Controller
 {
 public function index()
@@ -56,18 +56,19 @@ public function index()
         return view('playstations.create');
     }
 
-    public function store(Request $request)
-    {
-        
-        Playstation::create([
-            'monitor' => $request->monitor,
-            'tipe_ps' => $request->tipe_ps,
-            'harga_per_jam' => $request->harga_per_jam,
-            'status' => 'tersedia'
-        ]);
+public function store(Request $request)
+{
+    Playstation::create([
+        'nama' => $request->monitor,
+        'monitor' => $request->monitor,
+        'tipe' => $request->tipe_ps,
+        'tipe_ps' => $request->tipe_ps,
+        'harga_per_jam' => $request->harga_per_jam,
+        'status' => 'tersedia'
+    ]);
 
-        return redirect()->route('playstations.index');
-    }
+    return redirect()->route('playstations.index');
+}
 
     public function edit($id)
     {
@@ -77,23 +78,31 @@ public function index()
     }
 
     public function update(Request $request, $id)
-    {
+{
+    $playstation = Playstation::findOrFail($id);
+
+    $playstation->update([
+        'nama' => $request->monitor,
+        'monitor' => $request->monitor,
+        'tipe' => $request->tipe_ps,
+        'tipe_ps' => $request->tipe_ps,
+        'harga_per_jam' => $request->harga_per_jam,
+        'status' => $request->status
+    ]);
+
+    return redirect()->route('playstations.index');
+}
+public function destroy($id)
+{
+    DB::transaction(function () use ($id) {
         $playstation = Playstation::findOrFail($id);
 
-        $playstation->update([
-            'monitor' => $request->monitor,
-            'tipe_ps' => $request->tipe_ps,
-            'harga_per_jam' => $request->harga_per_jam,
-            'status' => $request->status
-        ]);
+        $playstation->detailRental()->delete();
 
-        return redirect()->route('playstations.index');
-    }
+        $playstation->delete();
+    });
 
-    public function destroy($id)
-    {
-        Playstation::destroy($id);
-
-        return redirect()->route('playstations.index');
-    }
+    return redirect()->route('playstations.index')
+        ->with('success', 'Data PlayStation berhasil dihapus!');
+}
 }

@@ -52,11 +52,20 @@ class PelangganController extends Controller
             ->with('success','Data berhasil diubah');
     }
 
-    public function destroy($id)
-    {
-        Pelanggan::destroy($id);
+  public function destroy($id)
+{
+    $pelanggan = Pelanggan::findOrFail($id);
 
+    $memilikiTransaksi = \App\Models\TransaksiRental::where('pelanggan_id', $id)->exists();
+
+    if ($memilikiTransaksi) {
         return redirect('/pelanggan')
-            ->with('success','Data berhasil dihapus');
+            ->with('error', 'Data pelanggan tidak dapat dihapus karena memiliki riwayat transaksi.');
     }
+
+    $pelanggan->delete();
+
+    return redirect('/pelanggan')
+        ->with('success', 'Data pelanggan berhasil dihapus.');
+}
 }

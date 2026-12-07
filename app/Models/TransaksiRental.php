@@ -31,7 +31,7 @@ protected $fillable = [
     {
         return $this->hasMany(
             DetailRental::class,
-            'transaksi_id'
+            'transaksi_rental_id'
         );
     }
 }

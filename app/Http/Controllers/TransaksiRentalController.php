@@ -122,11 +122,10 @@ $transaksi = TransaksiRental::create([
 ]);
 
 DetailRental::create([
-    'transaksi_id' => $transaksi->id,
+    'transaksi_rental_id' => $transaksi->id,
     'playstation_id' => $ps->id,
-    // 'monitor' => $request->monitor,
     'durasi_jam' => $durasi,
-    'subtotal' => $subtotal
+    'harga' => $subtotal
 ]);
 
     $ps->update([
@@ -141,10 +140,7 @@ DetailRental::create([
     $transaksi = TransaksiRental::findOrFail($id);
 
     // hapus detail rental terlebih dahulu
-    DetailRental::where(
-        'transaksi_id',
-        $transaksi->id
-    )->delete();
+ DetailRental::where('transaksi_rental_id', $transaksi->id)->delete();
 
     $transaksi->delete();
 

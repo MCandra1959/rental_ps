@@ -9,11 +9,10 @@ class DetailRental extends Model
     protected $table = 'detail_rental';
 
 protected $fillable = [
-    'transaksi_id',
+    'transaksi_rental_id',
     'playstation_id',
-    // 'monitor',
     'durasi_jam',
-    'subtotal'
+    'harga'
 ];
 
     public function playstation()
@@ -28,7 +27,7 @@ protected $fillable = [
     {
         return $this->belongsTo(
             TransaksiRental::class,
-            'transaksi_id'
+            'transaksi_rental_id'
         );
     }
 }
